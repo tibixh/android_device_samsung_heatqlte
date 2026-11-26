@@ -9,6 +9,13 @@ etc/General_cal.acdb
 etc/Global_cal.acdb
 etc/Bluetooth_cal.acdb
 
+# Audio (from gprimeltexx)
+vendor/lib/libacdb-fts.so|84fe7f01ea2fccfa1b268088c360f7f2
+vendor/lib/libacdbloader.so|76eb67847278ad9930c430af09bdce1a
+vendor/lib/libacdbrtac.so|0fe6aa825c2d80efb9629ef63df983e6
+vendor/lib/libadiertac.so|7dd23ef14f2da91d1d62ff96e5cccfe0
+vendor/lib/libaudcal.so|02d64d2fc2967a8f6ab7b142ad9e47c3
+
 # Qualcomm framework
 vendor/lib/libdiag.so
 vendor/lib/libdsutils.so
