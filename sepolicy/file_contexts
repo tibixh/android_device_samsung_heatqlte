@@ -1,0 +1,5 @@
+/system/bin/perfd                                u:object_r:perfd_exec:s0
+/system/bin/thermal-engine                       u:object_r:thermal-engine_exec:s0
+
+# GPU clock node read by RenderThread
+/sys/devices/soc\.0/1c00000\.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk u:object_r:sysfs_kgsl:s0

@@ -1,0 +1,3 @@
+# link_ril_db.sh runs in the init domain and probes the telephony.db
+# symlink while re-linking the RIL databases.
+allow init radio_data_file:lnk_file read;

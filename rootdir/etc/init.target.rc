@@ -5,6 +5,10 @@ on early-fs
 on boot
     start qseecomd
 
+    # /persist is not relabeled on boot and /persist/alarm is created at
+    # runtime, so it keeps the persist_file label from /persist.
+    restorecon_recursive /persist/alarm
+
 on property:sys.boot_completed=1
     # re-run link_ril_db as its start runs prematurely on a first boot.
     start link_ril_db

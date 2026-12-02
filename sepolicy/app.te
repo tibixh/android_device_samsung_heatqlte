@@ -1,0 +1,2 @@
+# GPU clock node is read by RenderThread in all app domains.
+allow appdomain sysfs_kgsl:file r_file_perms;

@@ -1,0 +1,4 @@
+# GPU clock node
+allow system_server sysfs_kgsl:file r_file_perms;
+
+allow system_server unlabeled:file unlink;

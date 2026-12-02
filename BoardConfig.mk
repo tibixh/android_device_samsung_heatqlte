@@ -6,13 +6,14 @@ include device/samsung/msm8916-common/BoardConfigCommon.mk
 
 LOCAL_PATH := device/samsung/heatqlte
 
+# SELinux
+BOARD_SEPOLICY_DIRS += $(LOCAL_PATH)/sepolicy
+
 # Asserts
 TARGET_OTA_ASSERT_DEVICE := heatqlte,heatqltexx,g357fz,sm-g357fz
 
 # Kernel
 TARGET_KERNEL_VARIANT_CONFIG := msm8916_sec_heatqlte_defconfig
-BOARD_KERNEL_CMDLINE += \
-	androidboot.selinux=permissive
 
 # Partitions
 BOARD_CACHEIMAGE_PARTITION_SIZE := 524288000
