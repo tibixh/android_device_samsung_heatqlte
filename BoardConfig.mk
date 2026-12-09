@@ -37,5 +37,8 @@ BOARD_RIL_CLASS := ../../../$(LOCAL_PATH)/ril
 # Bluetooth
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(LOCAL_PATH)/bluetooth
 
+# FM Radio
+AUDIO_FEATURE_ENABLED_FM_POWER_OPT := true
+
 # Properties
 TARGET_SYSTEM_PROP += $(LOCAL_PATH)/system.prop
