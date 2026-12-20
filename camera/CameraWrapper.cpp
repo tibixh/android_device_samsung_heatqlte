@@ -33,6 +33,9 @@
 #include <camera/Camera.h>
 #include <camera/CameraParameters.h>
 #include <camera/CameraParametersExtra.h>
+#include <gui/ISurfaceComposer.h>
+#include <gui/SurfaceComposerClient.h>
+#include <ui/DisplayInfo.h>
 
 static android::Mutex gCameraWrapperLock;
 static camera_module_t *gVendorModule = 0;
@@ -108,6 +111,22 @@ static bool needYUV420preview(android::CameraParameters &params) {
     return video_width*video_height <= 720*720;
 }
 
+static int getDisplayOrientation()
+{
+    android::sp<android::IBinder> display =
+            android::SurfaceComposerClient::getBuiltInDisplay(
+                    android::ISurfaceComposer::eDisplayIdMain);
+    if (display == NULL)
+        return android::DISPLAY_ORIENTATION_0;
+
+    android::DisplayInfo info;
+    if (android::SurfaceComposerClient::getDisplayInfo(display, &info) !=
+            android::NO_ERROR)
+        return android::DISPLAY_ORIENTATION_0;
+
+    return info.orientation;
+}
+
 #define KEY_VIDEO_HFR_VALUES "video-hfr-values"
 
 const static char * iso_values[] = {"auto,ISO_HJR,ISO100,ISO200,ISO400,ISO800,ISO1600,auto"};
@@ -164,27 +183,30 @@ static char *camera_fixup_setparams(struct camera_device *device, const char *se
     const char *recordingHint = params.get(android::CameraParameters::KEY_RECORDING_HINT);
     bool isVideo = recordingHint && !strcmp(recordingHint, "true");
 
-    /* heatqlte ships a 5.1.1 camera stack. With ZSL enabled the sensor keeps
-     * streaming at the preview resolution and full-res captures come out as
-     * a tiled 2x2 image. Always disable ZSL so the HAL switches the sensor
-     * to its snapshot mode for full-resolution captures. */
+    /* heatqlte needs ZSL disabled */
     params.set(android::CameraParameters::KEY_ZSL, android::CameraParameters::ZSL_OFF);
 
-    /* The HAL streams raw, unrotated preview frames and relies on the stock
-     * camera app to set the QC flip parameters, which the AOSP camera stack
-     * never does. The front sensor's raster comes out 180 degrees off, so
-     * flip the preview in photo mode; video and the snapshot path are
-     * already oriented correctly. */
-    if (id == 1 && !isVideo) {
-        params.set("preview-flip", "flip-v");
+    /* The sensor's camcorder mode is 1280x720 (16:9).  Keep the rear
+     * camera's video and preview streams at the same 16:9 mode so the
+     * preview is not stretched and recording starts correctly. */
+    if (id == 0 && isVideo) {
+        params.set("video-size", "1280x720");
+        params.set("preview-size", "1280x720");
     }
 
-    /* The sensor's camcorder mode is fixed at 640x480 (4:3). When the app
-     * records at 1280x720 (16:9) the picture gets squeezed, so pin the rear
-     * camera's video and preview streams to the sensor's native mode. */
-    if (id == 0 && isVideo) {
-        params.set("video-size", "640x480");
-        params.set("preview-size", "640x480");
+    /* The front sensor already produces the correct preview orientation,
+     * but the capture/JPEG and video paths save it mirrored.  The HAL
+     * applies the flip in sensor coordinates, before the JPEG rotation or
+     * the MP4 rotation metadata, so the required axis swaps between
+     * portrait and landscape for both photos and video. */
+    if (id == 1) {
+        int displayOrientation = getDisplayOrientation();
+        const char *flip =
+                (displayOrientation == android::DISPLAY_ORIENTATION_90 ||
+                 displayOrientation == android::DISPLAY_ORIENTATION_270) ?
+                "flip-h" : "flip-v";
+        params.set("snapshot-picture-flip", flip);
+        params.set("video-flip", flip);
     }
     (void)isVideo;
 
