@@ -1,0 +1,4 @@
+# vold's daily fstrim idle maintenance opens every writable mountpoint from
+# fstab to issue FITRIM, including /efs.  Opening the directory needs read
+# (and the FITRIM ioctl needs ioctl), so grant the standard directory perms.
+allow vold efs_file:dir r_dir_perms;

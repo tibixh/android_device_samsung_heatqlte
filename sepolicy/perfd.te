@@ -1,0 +1,6 @@
+# perfd (QCOM's mpctl/perflock daemon) probes another process and trips the
+# CAP_SYS_PTRACE check.  Base policy forbids sys_ptrace for every domain except
+# debuggerd, vold, dumpstate, system_server and perfprofd (neverallow in
+# system/sepolicy/domain.te), so the capability cannot be granted here.  The
+# probe is optional, so keep the denial out of the log.
+dontaudit perfd self:capability sys_ptrace;
