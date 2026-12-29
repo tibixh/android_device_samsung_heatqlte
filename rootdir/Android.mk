@@ -1,7 +1,5 @@
 LOCAL_PATH := $(call my-dir)
 
-######################
-### init.target.rc
 include $(CLEAR_VARS)
 LOCAL_MODULE       := init.target.rc
 LOCAL_MODULE_TAGS  := optional
