@@ -1,20 +1,8 @@
-on early-fs
-    # remove the ril_shim common sets as we wont need it for the oss ril.
-    export LD_SHIM_LIBS /system/lib/libcrypto.so|libboringssl-compat.so
-
-on boot
-    start qseecomd
-
-    # /persist is not relabeled on boot and /persist/alarm is created at
-    # runtime, so it keeps the persist_file label from /persist.
-    restorecon_recursive /persist/alarm
-
 on property:sys.boot_completed=1
     # re-run link_ril_db as its start runs prematurely on a first boot.
     start link_ril_db
 
     # restart rild as our old ril only report simcard state after the radio is fully up.
-    wait /data/data/com.android.providers.telephony/databases/telephony.db 5
     restart ril-daemon
 
 # define another perfd service as the one that common defines doesnt set a socket
@@ -27,6 +15,4 @@ service perfd-heat /system/bin/perfd
 
 on property:init.svc.perfd=running
     stop perfd
-
-on property:init.svc.qcom-post-boot=stopped
     start perfd-heat
