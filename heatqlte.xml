@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LineageOS 16.0 local manifest for the Samsung Galaxy Ace 4 LTE (SM-G357FZ, heatqlte).
+     Based on the Galaxy-MSM8916 lineage-16.0 manifest, reduced to what heatqlte needs. -->
+<manifest>
+  <!-- Not needed on a Linux host for an ARM device -->
+  <remove-project name="device/generic/mini-emulator-arm64" />
+  <remove-project name="device/generic/mini-emulator-x86" />
+  <remove-project name="device/generic/mini-emulator-x86_64" />
+  <remove-project name="device/generic/qemu" />
+  <remove-project name="device/generic/x86" />
+  <remove-project name="device/generic/x86_64" />
+  <remove-project name="platform/prebuilts/android-emulator" />
+  <remove-project name="platform/prebuilts/clang/host/darwin-x86" />
+  <remove-project name="platform/prebuilts/gcc/darwin-x86/arm/arm-linux-androideabi-4.9" />
+  <remove-project name="platform/prebuilts/gcc/darwin-x86/aarch64/aarch64-linux-android-4.9" />
+  <remove-project name="platform/prebuilts/gcc/darwin-x86/host/i686-apple-darwin-4.2.1" />
+  <remove-project name="platform/prebuilts/gcc/darwin-x86/x86/x86_64-linux-android-4.9" />
+  <remove-project name="platform/prebuilts/gdb/darwin-x86" />
+  <remove-project name="platform/prebuilts/go/darwin-x86" />
+  <remove-project name="platform/prebuilts/python/darwin-x86/2.7.5" />
+
+  <!-- Replace the Qualcomm audio HALs with the Galaxy-MSM8916 one -->
+  <remove-project name="LineageOS/android_hardware_qcom_audio" />
+  <project path="hardware/qcom/audio-caf/msm8916" name="Galaxy-MSM8916/android_hardware_qcom_audio" remote="github" revision="3f798fd1d81644193ba447973e4c7c662e160fef" upstream="refs/heads/lineage-16.0-caf-8916" />
+
+  <!-- Device tree -->
+  <project path="device/samsung/heatqlte" name="notnoelchannel2/android_device_samsung_heatqlte" remote="github" revision="lineage-16.0" />
+
+  <!-- Common trees -->
+  <project path="device/samsung/msm8916-common" name="notnoelchannel2/android_device_samsung_msm8916-common" remote="github" revision="lineage-16.0" />
+  <project path="device/samsung/gprimelte-common" name="Galaxy-MSM8916/android_device_samsung_gprimelte-common" remote="github" revision="692e52fbcee2dd1e213e040cb006ba7b58730c8c" upstream="refs/heads/lineage-16.0" />
+  <project path="device/samsung/qcom-common" name="LineageOS/android_device_samsung_qcom-common" remote="github" revision="c0a82ba720247bd8f3a7b6e9022815c273024461" upstream="refs/heads/lineage-16.0" />
+  <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" remote="github" revision="871d3f4777603ff6c33a021fc38c9b2265c54f83" upstream="refs/heads/lineage-16.0" />
+
+  <!-- Kernel and its toolchain -->
+  <project path="kernel/samsung/msm8916" name="notnoelchannel2/android_kernel_samsung_heatqlte" remote="github" revision="lineage-16.0" />
+  <project path="prebuilts/gcc/linux-x86/arm/arm-eabi-7.2" name="Galaxy-MSM8916/android-prebuilts-gcc-linux-x86-arm-arm-eabi-7.2" remote="github" revision="d58a37f27e52a61455837243c19c916ef17c29c6" upstream="refs/heads/master" clone-depth="1" />
+
+  <!-- Vendor blobs -->
+  <project path="vendor/samsung" name="Galaxy-MSM8916/proprietary_vendor_samsung" remote="github" revision="28c286f682f28f70dd2251660d619bdad33a4760" upstream="refs/heads/lineage-16.0" clone-depth="1" />
+  <project path="vendor/samsung/heatqlte" name="notnoelchannel2/android_vendor_samsung_heatqlte" remote="github" revision="lineage-16.0" />
+
+  <!-- Dependencies -->
+  <project path="external/sony/boringssl-compat" name="LineageOS/android_external_sony_boringssl-compat" remote="github" revision="a6bd2c1296d9a27db4406805b9e6cc9e06a83229" upstream="refs/heads/lineage-15.1" />
+  <project path="packages/resources/devicesettings" name="LineageOS/android_packages_resources_devicesettings" remote="github" revision="68e6176074cc4f46b98d71fa12394e2b92f3c144" upstream="refs/heads/lineage-16.0" />
+</manifest>
